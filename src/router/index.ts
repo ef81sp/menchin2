@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import NanimachiView from '@/views/NanimachiView.vue'
+import { HOME_TITLE, pages } from './pages'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -31,6 +32,11 @@ const router = createRouter({
       component: () => import('@/views/Nanimachi100View.vue'),
     },
   ],
+})
+
+// 画面を移ったときも、題をその画面のものにする
+router.afterEach((to) => {
+  document.title = pages.find((page) => page.name === to.name)?.title ?? HOME_TITLE
 })
 
 export default router
